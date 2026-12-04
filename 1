@@ -1,0 +1,2 @@
+$t = vault token lookup -format=json | ConvertFrom-Json
+$t.data | Select-Object policies, identity_policies, display_name, entity_id, path, ttl, meta
