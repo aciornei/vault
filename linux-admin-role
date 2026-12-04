@@ -1,0 +1,14 @@
+vault read -format=json auth/oidc/role/reader | jq '{
+  role_type: "oidc",
+  allowed_redirect_uris: .data.allowed_redirect_uris,
+  bound_audiences: .data.bound_audiences,
+  oidc_scopes: .data.oidc_scopes,
+  user_claim: "sub",
+  groups_claim: "groups",
+  claim_mappings: {
+    preferred_username: "ssh_username"
+  },
+  bound_claims: {
+    groups: "LinuxAdmin"
+  }
+}' | vault write auth/oidc/role/linux-admin -
