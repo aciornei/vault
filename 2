@@ -1,0 +1,26 @@
+vault policy write ssh-linux-admin - <<'EOF'
+path "ssh/sign/linux-admin" {
+  capabilities = ["update"]
+}
+EOF
+
+vault policy read ssh-linux-admin
+
+vault write identity/group \
+  name="LinuxAdmin" \
+  type="external" \
+  policies="ssh-linux-admin"
+
+  vault read identity/group/name/LinuxAdmin
+
+  GROUP_ID=$(vault read -format=json identity/group/name/LinuxAdmin | jq -r '.data.id')
+
+  OIDC_ACCESSOR=$(vault auth list -format=json | jq -r '."oidc/".accessor')
+
+  echo "$GROUP_ID"
+echo "$OIDC_ACCESSOR"
+
+vault write identity/group-alias \
+  name="LinuxAdmin" \
+  mount_accessor="$OIDC_ACCESSOR" \
+  canonical_id="$GROUP_ID"
