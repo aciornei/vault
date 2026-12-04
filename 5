@@ -4,4 +4,4 @@ if ($LASTEXITCODE -eq 0 -and $cert) {
     $cert | Set-Content -Encoding ascii "$HOME\.ssh\vault_ed25519-cert.pub"
 }
 
-ssh-keygen -L -f "$HOME\.ssh\vault_ed25519-cert.pub"
+ssh -o IdentitiesOnly=yes -o PreferredAuthentications=publickey -i "$HOME\.ssh\vault_ed25519" admin@server01
