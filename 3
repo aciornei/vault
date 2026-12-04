@@ -1,0 +1,33 @@
+vault write ssh/roles/linux-admin - <<'EOF'
+{
+  "key_type": "ca",
+  "allow_user_certificates": true,
+  "allow_host_certificates": false,
+  "allowed_users_template": true,
+  "default_user_template": true,
+  "allowed_users": "linux-admin,{{identity.entity.aliases.auth_oidc_88fa9553.metadata.ssh_username}}",
+  "default_user": "linux-admin,{{identity.entity.aliases.auth_oidc_88fa9553.metadata.ssh_username}}",
+  "ttl": "30m",
+  "max_ttl": "30m",
+  "allow_user_key_ids": false,
+  "allowed_extensions": "permit-pty",
+  "default_extensions": {
+    "permit-pty": ""
+  },
+  "algorithm_signer": "rsa-sha2-256"
+}
+EOF
+
+vault read ssh/roles/linux-admin
+
+vault policy write ssh-linux-admin - <<'EOF'
+path "ssh/sign/linux-admin" {
+  capabilities = ["update"]
+
+  required_parameters = ["public_key"]
+
+  allowed_parameters = {
+    "public_key" = []
+  }
+}
+EOF
