@@ -1,7 +1,0 @@
-$cert = vault write -field=signed_key ssh/sign/linux-admin "public_key=@$HOME\.ssh\vault_ed25519.pub"
-
-if ($LASTEXITCODE -eq 0 -and $cert) {
-    $cert | Set-Content -Encoding ascii "$HOME\.ssh\vault_ed25519-cert.pub"
-}
-
-ssh -o IdentitiesOnly=yes -o PreferredAuthentications=publickey -i "$HOME\.ssh\vault_ed25519" admin@server01
