@@ -1,9 +1,0 @@
-Get-ChildItem Cert:\CurrentUser\My -CodeSigningCert |
-    Select-Object Subject, Thumbprint, NotAfter, HasPrivateKey
-
-    $cert = Get-Item "Cert:\CurrentUser\My\THUMBPRINT"
-
-    Set-AuthenticodeSignature -FilePath $PROFILE `
-    -Certificate $cert -HashAlgorithm SHA256
-
-    Get-AuthenticodeSignature $PROFILE
