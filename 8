@@ -1,9 +1,0 @@
-$path = "$HOME\.ssh\vault_ed25519-cert.pub"
-
-$content = (Get-Content $path -Raw).Trim()
-
-[System.IO.File]::WriteAllText(
-    $path,
-    ($content + "`n"),
-    [System.Text.Encoding]::ASCII
-)
